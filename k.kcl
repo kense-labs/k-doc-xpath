@@ -1,0 +1,10 @@
+package {
+    name = "doc_xpath"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "doc_xpath.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
