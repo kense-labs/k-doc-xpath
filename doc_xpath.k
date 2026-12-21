@@ -4,7 +4,7 @@ import std;
 
 struct Cursor { offset: i64 = 0, depth: i64 = 0, names: u8[..63][32] = [default<u8[..63]>(); 32], root: bool = false }
 struct Element { name: u8[..63] = "", kind: i64 = 0, start: i64 = 0, end: i64 = 0 }
-fn name_ok(s: const u8[:]) -> bool {
+inline fn name_ok(s: const u8[:]) -> bool {
     if s.len == 0 || s.len > 63 { return false; }
     for j in s.len { let c = s[j]; if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || (j > 0 && ((c >= '0' && c <= '9') || c == '-' || c == '.'))) { return false; } }
     return true;
@@ -29,8 +29,8 @@ fn next_element(c: Cursor&, s: const u8[:], e: Element&) -> bool {
     }
     c.offset = pos + a.len + 2; e = Element { name, if close { 2 } else if empty { 1 } else { 0 }, pos, c.offset }; return true;
 }
-fn complete(c: Cursor&, s: const u8[:]) -> bool { return c.offset == s.len && c.depth == 0 && c.root; }
-fn xml_diagnostic(c: Cursor&) -> u8[>..] { return str("byte ", c.offset, " depth ", c.depth); }
+inline fn complete(c: Cursor&, s: const u8[:]) -> bool { return c.offset == s.len && c.depth == 0 && c.root; }
+inline fn xml_diagnostic(c: Cursor&) -> u8[>..] { return str("byte ", c.offset, " depth ", c.depth); }
 
 fn select_path(s: const u8[:], p: const u8[:], out: u8[>..]&) -> bool {
     if p.len < 2 || p[0] != '/' { return false; }
@@ -49,4 +49,4 @@ fn select_path(s: const u8[:], p: const u8[:], out: u8[>..]&) -> bool {
     if !complete(c, s) || end < 0 { return false; }
     out.append(s[start..end]); return true;
 }
-fn xpath_diagnostic(path: const u8[:]) -> u8[>..] { return str("unresolved path ", path); }
+inline fn xpath_diagnostic(path: const u8[:]) -> u8[>..] { return str("unresolved path ", path); }
