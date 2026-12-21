@@ -2,6 +2,14 @@
 
 All notable changes to `k-doc-xpath` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `exists`, `count_matches`, and `select_text` to `doc_xpath`.
+
+### Changed
+- Added `XML_NAME_LUT` and pre-parsed path segments in `doc_xpath`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
