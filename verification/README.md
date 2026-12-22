@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `06404e13c97965534a4dab084a2cf94b1f44385b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d065de3d29d73480550863a7d1862e8ee5e22fc6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为在无属性的 XML 子集上查询绝对元素路径，返回首个匹配的原始 XML。支持自闭合，不支持谓词、通配符或命名空间。
-- [独立判据及枚举](model.k) 生成 64 个观察值，期望为真的有 8 个，为假的有 56 个。
+- [独立判据及枚举](model.k) 生成 65 个观察值，期望为真的有 9 个，为假的有 56 个。
 - 输入边界为二级标签查询 8×8，检查子树范围和失败输出保留。
-- 契约文件 SHA-256 为 `1d7b2a42ea7f7aac6b41ea394634d2b12507449003f5cdf105025f6d5fa60467`。
+- 契约文件 SHA-256 为 `9ce98bbb96c2ed5cd9c9d042625804185f5d03d1b93f364acd49c7ef6c77e424`。
 
 ## 结果
 
 ```text
-states: 127 generated, 64 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=63 Evaluate=63
-VERDICT: PASS
 states: 129 generated, 65 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=64 Evaluate=64
+VERDICT: PASS
+states: 131 generated, 66 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=65 Evaluate=65
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `                if j < c.depth { if c.names[j][..] != part { ok = false; } }` 改为 `                if j < c.depth { if c.names[j][..] == part { ok = false; } }` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if j < c.depth { if c.names[j][..] != part { return false; } }` 改为 `if j < c.depth { if c.names[j][..] == part { return false; } }` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
